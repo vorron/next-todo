@@ -1,4 +1,4 @@
-import { TodoCore } from "./todo";
+import { TodoCore } from './todo';
 
 export interface UserCore {
   email: string;

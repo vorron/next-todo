@@ -1,4 +1,4 @@
-import { UserCore } from "./user";
+import { UserCore } from './user';
 
 export interface TodoCore {
   title: string;
@@ -11,7 +11,7 @@ export interface TodoCore {
 }
 
 export enum Priority {
-  LOW = "low",
-  MEDIUM = "medium",
-  HIGH = "high",
+  LOW = 'low',
+  MEDIUM = 'medium',
+  HIGH = 'high',
 }
