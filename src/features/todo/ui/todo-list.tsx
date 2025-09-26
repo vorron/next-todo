@@ -3,13 +3,16 @@
 import { Todo } from '@/entities/todo/types';
 import { apiClient } from '@/shared/api/client';
 import { Card } from '@/shared/ui/card';
+import { useState } from 'react';
 
 interface TodoListProps {
-  todos: Todo[];
+  initialTodos: Todo[];
   onTodoUpdate: () => void;
 }
 
-export function TodoList({ todos, onTodoUpdate }: TodoListProps) {
+export function TodoList({ initialTodos, onTodoUpdate }: TodoListProps) {
+  const [todos] = useState<Todo[]>(initialTodos);
+
   const handleToggleComplete = async (todoId: string, isCompleted: boolean) => {
     try {
       await apiClient.patch(`/todos/${todoId}`, { isCompleted });

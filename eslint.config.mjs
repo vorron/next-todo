@@ -9,19 +9,6 @@ const compat = new FlatCompat({
   baseDirectory: __dirname,
 });
 
-// Импортируем рекомендованную конфигурацию Prettier
-const eslintPluginPrettierRecommended = require('eslint-plugin-prettier/recommended');
-
-const eslintConfig = [
-  ...compat.extends('next/core-web-vitals', 'next/typescript'),
-
-  // Добавляем рекомендованную конфигурацию Prettier ПОСЛЕДНЕЙ
-  eslintPluginPrettierRecommended,
-
-  // Ваши ignores и другие настройки
-  {
-    ignores: [],
-  },
-];
+const eslintConfig = [...compat.extends('next/core-web-vitals', 'next/typescript', 'prettier')];
 
 export default eslintConfig;
