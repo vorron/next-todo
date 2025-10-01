@@ -1,33 +1,21 @@
-import { API_URL } from '../lib/config';
-
 class ApiClient {
   private baseUrl: string;
-  private token?: string;
 
   constructor() {
-    this.baseUrl = API_URL;
-  }
-
-  setToken(token: string) {
-    this.token = token;
+    this.baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
   }
 
   private async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
     const url = `${this.baseUrl}${endpoint}`;
+    const token = typeof window !== 'undefined' ? localStorage.getItem('auth-token') : null;
 
-    // Создаем headers с правильным типом
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
+      ...(options.headers as Record<string, string>),
     };
 
-    // Добавляем authorization если есть токен
-    if (this.token) {
-      headers['Authorization'] = `Bearer ${this.token}`;
-    }
-
-    // Мержим с переданными headers
-    if (options.headers) {
-      Object.assign(headers, options.headers);
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
     }
 
     const config: RequestInit = {
@@ -37,6 +25,15 @@ class ApiClient {
 
     try {
       const response = await fetch(url, config);
+
+      if (response.status === 401) {
+        // Автоматический logout при 401
+        if (typeof window !== 'undefined') {
+          localStorage.removeItem('auth-token');
+          window.location.href = '/login';
+        }
+        throw new Error('Authentication required');
+      }
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -49,7 +46,6 @@ class ApiClient {
     }
   }
 
-  // остальные методы остаются без изменений
   get<T>(endpoint: string) {
     return this.request<T>(endpoint);
   }
